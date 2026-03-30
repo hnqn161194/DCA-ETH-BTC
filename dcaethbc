@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCA ETH Tool</title>
+
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    color: #58a6ff;
+}
+
+.card {
+    background: #161b22;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+    background: #0d1117;
+    color: #fff;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #238636;
+    color: white;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    color: #58a6ff;
+}
+
+tr {
+    border-bottom: 1px solid #30363d;
+}
+
+.highlight {
+    color: #f0b90b;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🚀 DCA ETH Tool</h2>
+
+<div class="card">
+<label>Nhập giá hiện tại</label>
+<input type="number" id="price" placeholder="VD: 2077">
+<button onclick="calculate()">Tính toán</button>
+</div>
+
+<div class="card">
+<h3>Kết quả</h3>
+<table>
+<thead>
+<tr>
+<th>Giá</th>
+<th>ETH</th>
+</tr>
+</thead>
+<tbody id="result"></tbody>
+</table>
+</div>
+
+<div class="card">
+<p>Tổng ETH: <span class="highlight" id="total"></span></p>
+<p>Giá trung bình: <span class="highlight" id="avg"></span></p>
+<p>TP gợi ý: <span class="highlight" id="tp"></span></p>
+</div>
+
+</div>
+
+<script>
+function calculate() {
+    let current = parseFloat(document.getElementById("price").value);
+
+    if (!current) {
+        alert("Nhập giá đi 😄");
+        return;
+    }
+
+    // Khoảng giá giống setup bạn
+    let levels = [-17, -32, -42, -52, -77, -97];
+
+    // Khối lượng ETH chuẩn
+    let amounts = [0.01, 0.02, 0.06, 0.18, 0.54, 1.62];
+
+    let tbody = document.getElementById("result");
+    tbody.innerHTML = "";
+
+    let totalETH = 0;
+    let totalValue = 0;
+
+    for (let i = 0; i < levels.length; i++) {
+        let price = current + levels[i];
+
+        totalETH += amounts[i];
+        totalValue += price * amounts[i];
+
+        let row = `
+        <tr>
+            <td>${price.toFixed(2)}</td>
+            <td>${amounts[i]}</td>
+        </tr>
+        `;
+        tbody.innerHTML += row;
+    }
+
+    let avg = totalValue / totalETH;
+
+    document.getElementById("total").innerText = totalETH.toFixed(2);
+    document.getElementById("avg").innerText = avg.toFixed(2);
+
+    // TP gợi ý +30 giá
+    document.getElementById("tp").innerText = (avg + 30).toFixed(2);
+}
+</script>
+
+</body>
+</html>
